@@ -1,0 +1,461 @@
+/* Container for the entire page */
+.channels-page-container {
+    display: flex;
+    height: 100%; /* Fills the Layout main-content area */
+    background-color: var(--bg-color);
+    overflow: hidden; /* Prevent page-level scroll */
+}
+
+/* --- 1. Left Sidebar (Channel List) --- */
+.channels-sidebar-list {
+    width: 280px;
+    background-color: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.channels-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.channels-header h2 {
+    font-size: 1.2rem;
+    margin: 0;
+    color: var(--main-text);
+}
+
+.channel-scroll-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.channel-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: var(--secondary-text);
+}
+
+.channel-item:hover {
+    background-color: rgba(0,0,0,0.05);
+    color: var(--main-text);
+}
+
+.channel-item.active {
+    background-color: var(--button-color);
+    color: white !important; 
+}
+
+/* Active State Text Colors */
+.channel-item.active .channel-desc-preview,
+.channel-item.active .hash-icon,
+.channel-item.active .channel-item-info span {
+    color: rgba(255,255,255,0.9) !important;
+}
+
+.hash-icon {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    opacity: 0.7;
+}
+
+.channel-item-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.channel-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* --- 2. Right Content Area --- */
+.channels-content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-color);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Empty State */
+.empty-chat-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--secondary-text);
+    text-align: center;
+}
+
+.empty-chat-state h3 {
+    margin: 15px 0 5px;
+    color: var(--main-text);
+}
+
+/* --- 3. Form Styles --- */
+.channel-form-container {
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.channel-form-wrapper {
+    width: 100%;
+    max-width: 500px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    padding: 30px;
+    height: fit-content;
+}
+
+.channel-form-wrapper h2 {
+    margin-bottom: 25px;
+    text-align: center;
+    color: var(--main-text);
+    font-size: 1.5rem;
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: var(--main-text); }
+.form-actions { display: flex; gap: 15px; margin-top: 30px; }
+.form-actions button { flex: 1; }
+
+/* Custom Select styling */
+.form-select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--main-text);
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+.form-select:focus { outline: none; border-color: var(--button-color); }
+
+
+/* --- 4. Chat Room Layout --- */
+.chat-room {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chat-room-header {
+    padding: 15px 25px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.chat-room-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--main-text);
+}
+
+.channel-desc-full {
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn.active-icon {
+    background-color: var(--button-color);
+    color: white;
+}
+
+/* Wrapper for Messages + Member Sidebar */
+.chat-main-wrapper {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Messages Area */
+.chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.no-messages {
+    text-align: center;
+    color: var(--secondary-text);
+    margin-top: 50px;
+    font-style: italic;
+}
+
+/* Message Bubbles */
+.message-row { display: flex; width: 100%; }
+.message-row.mine { justify-content: flex-end; }
+
+.message-bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 12px;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.message-row.mine .message-bubble {
+    background-color: var(--button-color);
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.message-row.theirs .message-bubble {
+    background-color: var(--card-bg); 
+    border: 1px solid var(--border-color);
+    color: var(--main-text);
+    border-bottom-left-radius: 2px;
+}
+
+.message-author {
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--button-color);
+}
+
+.message-time {
+    font-size: 0.65rem;
+    margin-top: 4px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+/* --- 5. Members Sidebar (Right) --- */
+.members-sidebar {
+    width: 280px; /* Increased from 220px */
+    background-color: var(--card-bg);
+    border-left: 1px solid var(--border-color);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+    from { width: 0; opacity: 0; }
+    to { width: 280px; opacity: 1; } /* Increased to match sidebar width */
+}
+
+.members-header {
+    padding: 15px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--secondary-text);
+    border-bottom: 1px solid var(--border-color);
+    text-transform: uppercase;
+    background: var(--bg-color);
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.members-list {
+    list-style: none;
+    overflow-y: auto;
+    flex-grow: 1;
+    padding: 10px;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    font-size: 0.9rem;
+    color: var(--main-text);
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+.member-item:hover {
+    background-color: var(--bg-color);
+}
+
+.member-avatar {
+    color: var(--secondary-text);
+    font-size: 1.2rem;
+}
+
+/* Add Member Form Styling */
+.add-member-form {
+    display: flex;
+    padding: 10px;
+    gap: 5px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--card-bg);
+    animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.mini-input {
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--input-bg);
+    color: var(--main-text);
+    outline: none;
+}
+
+.mini-input:focus {
+    border-color: var(--button-color);
+}
+
+.mini-submit-btn {
+    padding: 6px 8px;
+    background: var(--button-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mini-submit-btn:hover {
+    background: var(--button-hover);
+}
+
+/* --- 6. Input Bar --- */
+.chat-input-bar {
+    padding: 20px;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.chat-input-bar input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border-radius: 25px;
+    border: 1px solid var(--border-color);
+    background: var(--input-bg);
+    color: var(--main-text);
+    outline: none;
+}
+.chat-input-bar input:focus { border-color: var(--button-color); }
+.chat-input-bar button {
+    background: transparent;
+    color: var(--button-color);
+    border: none;
+    cursor: pointer;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+}
+.chat-input-bar button:hover:not(:disabled) { transform: scale(1.1); }
+.chat-input-bar button:disabled { color: var(--secondary-text); cursor: default; }
+
+/* ... [Previous CSS] ... */
+
+/* Member Sidebar Header Adjustment */
+.members-header {
+    padding: 15px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--secondary-text);
+    border-bottom: 1px solid var(--border-color);
+    text-transform: uppercase;
+    background: var(--bg-color);
+    
+    /* NEW: Flex layout for title and add button */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Add Member Form Styling */
+.add-member-form {
+    display: flex;
+    padding: 10px;
+    gap: 5px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--card-bg);
+    animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.mini-input {
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--input-bg);
+    color: var(--main-text);
+    outline: none;
+}
+
+.mini-input:focus {
+    border-color: var(--button-color);
+}
+
+.mini-submit-btn {
+    padding: 6px 8px;
+    background: var(--button-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mini-submit-btn:hover {
+    background: var(--button-hover);
+}

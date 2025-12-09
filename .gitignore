@@ -1,0 +1,75 @@
+# --- Node.js & React ---
+# Dependencies (This is usually a huge folder)
+node_modules/
+
+# Build output
+build/
+dist/
+
+# Environment files
+.env.local
+.env.*.local
+.env
+
+# Cache files
+.npm
+.eslintcache
+.stylelintcache
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# --- Python & Django ---
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Database
+db.sqlite3
+*.sqlite3
+
+# Compiled Python files
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Django
+*.log
+local_settings.py
+/media
+/staticfiles
+
+# --- IDE & OS Specific ---
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm/IntelliJ
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# --- Testing & Coverage ---
+coverage/
+.nyc_output/
+htmlcov/
+
+# --- OS temp files ---
+*~
+*.swp
+*.swo
